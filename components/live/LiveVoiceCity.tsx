@@ -258,7 +258,6 @@ function drawScene(
   drawSky(context, voice, palette, width, height, now);
   drawHorizon(context, state, palette, width, height, now);
   drawStructures(context, state, palette, width, height, now);
-  drawVoiceCurrent(context, state, voice, status, palette, width, height, now);
   drawStatusText(context, status, width, height, now);
 }
 
@@ -493,33 +492,6 @@ function drawPark(
   context.fillStyle = "rgba(255,242,184,0.32)";
   context.fillRect(x + 10, y + structure.height * 0.72, Math.max(0, width - 20), 2);
   context.restore();
-}
-
-function drawVoiceCurrent(
-  context: CanvasRenderingContext2D,
-  state: LiveState,
-  voice: LiveVoiceSnapshot,
-  status: LiveVoiceStatus,
-  palette: TimePalette,
-  width: number,
-  height: number,
-  now: number,
-) {
-  const headX = state.worldX - state.cameraX;
-  const beamAlpha = status === "listening" ? 0.22 + voice.volume * 0.34 : 0.12;
-  const gradient = context.createLinearGradient(headX - 28, 0, headX + 28, 0);
-  gradient.addColorStop(0, withAlpha(palette.beam, 0));
-  gradient.addColorStop(0.5, withAlpha(palette.beam, beamAlpha));
-  gradient.addColorStop(1, withAlpha(palette.beam, 0));
-  context.fillStyle = gradient;
-  context.fillRect(headX - 32, 0, 64, height);
-
-  if (status === "listening" && voice.voiced) {
-    context.fillStyle = `rgba(247,178,103,${0.18 + voice.volume * 0.38})`;
-    context.beginPath();
-    context.arc(headX, height * 0.86, 16 + voice.volume * 42 + Math.sin(now / 140) * 4, 0, Math.PI * 2);
-    context.fill();
-  }
 }
 
 function drawStatusText(
