@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --paper: #f4efe7;
+  --ink: #101720;
+  --signal: #f7b267;
+  --lagoon: #1e6f73;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--paper);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 20% 8%, rgba(247, 178, 103, 0.28), transparent 28rem),
+    radial-gradient(circle at 88% 12%, rgba(30, 111, 115, 0.18), transparent 24rem),
+    linear-gradient(145deg, #f7f0e4 0%, #e9ded2 48%, #d7dfdc 100%);
+  font-family: "Avenir Next", "Hiragino Sans", "Yu Gothic", sans-serif;
+  overflow: hidden;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgba(30, 111, 115, 0.6);
+  outline-offset: 4px;
+}
+
+.skyline-drift {
+  animation: skyline-drift 18s ease-in-out infinite alternate;
+}
+
+.city-pulse {
+  animation: city-pulse 2.4s ease-in-out infinite;
+}
+
+.step-rise {
+  animation: step-rise 0.55s ease-out both;
+}
+
+@keyframes skyline-drift {
+  from {
+    transform: translate3d(-2%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(2%, -2%, 0);
+  }
+}
+
+@keyframes city-pulse {
+  0%,
+  100% {
+    filter: saturate(1) brightness(1);
+  }
+
+  50% {
+    filter: saturate(1.25) brightness(1.08);
+  }
+}
+
+@keyframes step-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
